@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سماء عيد ميلادك ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css"></head>
+<body class="locked">
+<div class="stars" aria-hidden="true"></div><div id="bg" aria-hidden="true"></div>
+
+<div class="gate" id="gate"><form id="gateForm" class="env">
+  <div class="seal">💌</div><h1 id="gTitle"></h1><p id="gHint"></p>
+  <input id="gIn" type="text" autocomplete="off" aria-label="الكلمة السرية" placeholder="الكلمة السرية">
+  <button class="btn" type="submit">افتحي ✨</button><p class="err" id="gErr" role="alert"></p></form></div>
+
+<main id="site" class="hidden">
+  <header class="hero"><span class="eye" id="heroEye"></span><h1 id="heroT"></h1><p id="heroS"></p><span class="cue">↓</span></header>
+
+  <section id="counterSec" class="hidden"><span class="eye" id="cLabel"></span><div class="counter" id="counter"></div></section>
+
+  <section><span class="eye">نجومنا</span><h2>لمّي نجومنا</h2>
+    <p class="sub">كل نجمة ذكرى. المسيها وشوفي هنكوّن إيه…</p>
+    <div class="skybox" id="skybox"><svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+    <p class="prog" id="prog"></p><p class="heartmsg" id="heartMsg"></p></section>
+
+  <section><span class="eye">سر</span><h2>رسالة مقفولة</h2>
+    <div class="card sealed" id="sealed"><div class="seal">💌</div><p id="sealedTxt"></p><button class="btn" id="sealBtn">اضغطي لفتح الرسالة</button>
+      <div class="sealedMsg hidden" id="sealedMsg"></div></div></section>
+
+  <section><span class="eye">حكايتنا</span><h2>تواريخ مش هتتنسي</h2><div class="timeline" id="timeline"></div></section>
+
+  <section><span class="eye">كلام</span><h2>اللي نفسي أقوله</h2>
+    <div class="chat" id="chatBox"></div><button class="btn" id="chatBtn">ابدأي القراءة</button></section>
+
+  <section id="vidSec"><span class="eye">فيديو</span><h2 id="vidT"></h2>
+    <video id="vid" controls playsinline preload="metadata"></video><p class="sub hidden" id="vidFb">ضيفي الفيديو في assets/videos/our-video.mp4</p></section>
+
+  <section><span class="eye">أمنية</span><h2>اتمني أمنية</h2>
+    <button class="btn big" id="wishBtn">🏮 أطلقي الفوانيس</button>
+    <div class="final hidden" id="final"><p id="finalT"></p><p class="sign" id="finalS"></p></div></section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="polaroid">
+  <button id="mClose" aria-label="إغلاق">✕</button><div class="ph" id="mPh"><img id="mImg" alt=""></div><b id="mDate"></b><p id="mCap"></p></div></div>
+<div id="lanterns" aria-hidden="true"></div>
+<audio id="bgm" loop></audio>
+<button class="tool" id="music" aria-label="تشغيل الأغنية">♪</button><p class="toast" id="toast" role="status"></p>
+<script src="js/script.js"></script></body></html>
