@@ -31,10 +31,11 @@ function live(el,text){text=text||"";if(reduce){el.textContent=text;return Promi
 let Q=Promise.resolve();const enq=f=>{Q=Q.then(f).catch(()=>{})};   // طابور: كل نص يتكتب بعد اللي قبله
 [["gTitle",C.gateTitle],["gHint",C.gateHint],["heroEye",C.heroEye],["heroT",C.heroTitle],["heroS",C.heroSub],["vidT",C.video.title],["sealedTxt",C.sealedTxt],["cLabel",C.counterLabel]].forEach(([i,t])=>$(i).textContent=t);
 
-/* خلفية متحركة */
-const bg=$("bg");[["#7a2f6a",-15,-10],["#2a3f8f",55,40],["#8f2f4a",20,70]].forEach(([c,x,y],i)=>{const o=mk("div","orb");o.style.cssText=`--c:${c};left:${x}vw;top:${y}vh;animation-delay:-${i*7}s`;bg.appendChild(o)});
-if(!reduce){for(let i=0;i<6;i++){const s=mk("div","shoot");s.style.cssText=`left:${40+Math.random()*60}vw;top:${Math.random()*45}vh;animation-duration:${8+Math.random()*8}s;animation-delay:${Math.random()*10}s`;bg.appendChild(s)}
-  for(let i=0;i<12;i++){const h=mk("div","bh",["💗","✨","🌸","💫"][i%4]);h.style.cssText=`left:${Math.random()*96}vw;font-size:${.8+Math.random()*.9}rem;--dx:${Math.random()*80-40}px;animation-duration:${12+Math.random()*12}s;animation-delay:${Math.random()*14}s`;bg.appendChild(h)}}
+/* خلفية متحركة (تُعطّل العناصر الطائرة داخل إطار المعاينة لضمان سلاسة الاسكرول) */
+const bg=$("bg"),embedded=window.self!==window.top;
+if(embedded)document.body.classList.add("embedded");
+if(!reduce&&!embedded){for(let i=0;i<3;i++){const s=mk("div","shoot");s.style.cssText=`left:${40+Math.random()*60}vw;top:${Math.random()*45}vh;animation-duration:${9+Math.random()*8}s;animation-delay:${Math.random()*10}s`;bg.appendChild(s)}
+  for(let i=0;i<5;i++){const h=mk("div","bh",["💗","✨","🌸","💫"][i%4]);h.style.cssText=`left:${8+i*20}vw;font-size:${.85+Math.random()*.6}rem;--dx:${Math.random()*60-30}px;animation-duration:${14+Math.random()*10}s;animation-delay:${Math.random()*10}s`;bg.appendChild(h)}}
 document.addEventListener("visibilitychange",()=>bg.style.display=document.hidden?"none":"");
 
 /* موسيقى */
@@ -83,8 +84,9 @@ v.onended=()=>{if(!userPaused)play().catch(()=>{})};
 
 /* العدّاد */
 if(C.startDate&&!isNaN(new Date(C.startDate))){$("counterSec").classList.remove("hidden");
-  const tick=()=>{let s=Math.max(0,Math.floor((Date.now()-new Date(C.startDate))/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
-    $("counter").innerHTML=[[d,"يوم"],[h,"ساعة"],[m,"دقيقة"],[s%60,"ثانية"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("")};
+  const labels=["يوم","ساعة","دقيقة","ثانية"];
+  const nums=labels.map(lbl=>{const box=mk("div"),b=mk("b","","0"),sm=mk("small","",lbl);box.append(b,sm);$("counter").appendChild(box);return b});
+  const tick=()=>{let s=Math.max(0,Math.floor((Date.now()-new Date(C.startDate))/1000));const vals=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];vals.forEach((v,i)=>{if(nums[i].textContent!==String(v))nums[i].textContent=v})};
   tick();setInterval(()=>{if(!document.hidden)tick()},1000)}
 
 /* الفوانيس */
